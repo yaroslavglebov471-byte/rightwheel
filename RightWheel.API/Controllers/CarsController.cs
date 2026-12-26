@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using RightWheel.Infrastructure;
+using RightWheel.Application.Services;
 
 namespace RightWheel.API.Controllers
 {
@@ -8,19 +7,14 @@ namespace RightWheel.API.Controllers
     [Route("api/cars")]
     public class CarsController : ControllerBase
     {
-        private readonly AppDbContext _db;
+        private readonly ICarService _carService;
 
-        public CarsController(AppDbContext db) => _db = db;
+        public CarsController(ICarService carService) => _carService = carService;
 
         [HttpGet]
-        public async Task<IActionResult> GetAll()
+        public async Task<IActionResult> GetAllCarsConfiguration()
         {
-            var cars = await _db.Cars
-                .AsNoTracking()
-                .OrderBy(c => c.Brand)
-                .ThenBy(c => c.Model)
-                .Select(c => new {c.Id, c.Brand, c.Model, c.Engine})
-                .ToListAsync();
+            var cars = await _carService.GetAllCarsConfigurationAsync();
             return Ok(cars);
         }
     }
