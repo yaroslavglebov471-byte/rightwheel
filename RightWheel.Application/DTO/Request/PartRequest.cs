@@ -8,15 +8,12 @@ namespace RightWheel.Application.DTO.Request
         [RegularExpression(@"^\d+([.,]\d{1,2})?$", ErrorMessage = "Максимум 2 знака после запятой")]
         public decimal Price { get; set; }
 
-        public List<Category> Categories { get; set; } = new List<Category>();
+        public List<long> CategoryIds { get; set; }
 
-        public List<Car> Cars { get; set; } = new List<Car>();
+        public List<long> CarIds { get; set; }
 
         [Required]
         public string Name { get; set; }
-
-        [Range(1, int.MaxValue)]
-        public int Quantity { get; set; }
 
         public string? Description { get; set; }
 
