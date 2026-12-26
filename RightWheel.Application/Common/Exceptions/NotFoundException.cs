@@ -16,5 +16,8 @@
 
         public static NotFoundException Category(long id) =>
             new NotFoundException("NOT_FOUND_CATEGORY", $"Категория с id {id} не найдена");
+
+        public static NotFoundException Image(long id) =>
+            new NotFoundException("NOT_FOUND_IMAGE", $"Картинка с id {id} не найдена");
     }
 }
