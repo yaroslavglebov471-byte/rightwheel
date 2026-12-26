@@ -7,7 +7,7 @@ namespace RightWheel.Application.Repositories
     public interface IPartRepository
     {
         Task<(List<PartDTO> Items, int Total)> GetAllAvailableAsync(PartsQuery query);
-        Task<PartDTO?> GetPartAsync(long id);
+        Task<PartDTO?> GetPartAsync(long id, CancellationToken ct);
         void Add(Part part);
         Task<Part?> GetForUpdateAsync(long id);
         Task SaveChangesAsync();
