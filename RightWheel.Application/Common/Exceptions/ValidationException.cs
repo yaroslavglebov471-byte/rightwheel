@@ -12,5 +12,9 @@
             new ValidationException("UNKNOWN_PARTS", "Некоторые детали не найдены");
         public static ValidationException NotexistentStatus() =>
             new ValidationException("NON_EXISTENT_STATUS", "Передан несуществующий статус");
+        public static ValidationException WrongContentType() =>
+            new ValidationException("WRONG_CONTENT_TYPE", "Для загрузки файла выбран неправильный тип контента");
+        public static ValidationException WrongFileSize() =>
+            new ValidationException("WRONG_FILE_SIZE", "Размер файла должен быть больше 0 и не больше 5 МБ")
     }
 }
