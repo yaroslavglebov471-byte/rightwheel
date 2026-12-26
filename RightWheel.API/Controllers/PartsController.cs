@@ -21,9 +21,9 @@ namespace RightWheel.API.Controllers
         }
 
         [HttpGet("{id:long}")]
-        public async Task<IActionResult> GetById(long id)
+        public async Task<IActionResult> GetById(long id, CancellationToken ct)
         {
-            var part = await _partService.GetPartByIdAsync(id);
+            var part = await _partService.GetPartByIdAsync(id, ct);
             return Ok(part);
         }
 

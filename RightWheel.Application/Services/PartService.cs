@@ -22,9 +22,9 @@ namespace RightWheel.Application.Services
             return (items, total);
         }
 
-        public async Task<PartDTO> GetPartByIdAsync(long id)
+        public async Task<PartDTO> GetPartByIdAsync(long id, CancellationToken ct)
         {
-            var part = await _partRepository.GetPartAsync(id);
+            var part = await _partRepository.GetPartAsync(id, ct);
             if (part is null) throw NotFoundException.Part(id);
             return part;
         }
