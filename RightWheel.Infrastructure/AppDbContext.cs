@@ -15,6 +15,8 @@ namespace RightWheel.Infrastructure
 
         public DbSet<OrderItem> OrderItems { get; set; }
 
+        public DbSet<PartImage> Images { get; set; }
+
         public AppDbContext(DbContextOptions<AppDbContext> options) : base(options) { }
 
         protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
