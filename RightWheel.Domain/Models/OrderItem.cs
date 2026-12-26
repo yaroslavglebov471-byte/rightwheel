@@ -5,6 +5,8 @@
         public long OrderId { get; set; }
 
         public long PartId { get; set; }
+
+        public Part Part { get; set; }
         
         public int PartQuantity { get; set; }
 
