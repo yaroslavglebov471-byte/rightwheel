@@ -6,6 +6,6 @@
 
         public long PartId { get; set; }
 
-        public string ImageUrl { get; set; }
+        public string ObjectKey { get; set; }
     }
 }

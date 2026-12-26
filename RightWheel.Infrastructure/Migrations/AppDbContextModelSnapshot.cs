@@ -34,7 +34,7 @@ namespace RightWheel.Infrastructure.Migrations
 
                     b.HasIndex("PartsId");
 
-                    b.ToTable("CarPart", (string)null);
+                    b.ToTable("CarPart");
                 });
 
             modelBuilder.Entity("CategoryPart", b =>
@@ -49,7 +49,7 @@ namespace RightWheel.Infrastructure.Migrations
 
                     b.HasIndex("PartId");
 
-                    b.ToTable("CategoryPart", (string)null);
+                    b.ToTable("CategoryPart");
                 });
 
             modelBuilder.Entity("RightWheel.Domain.Models.Car", b =>
@@ -275,7 +275,7 @@ namespace RightWheel.Infrastructure.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<long>("Id"));
 
-                    b.Property<string>("ImageUrl")
+                    b.Property<string>("ObjectKey")
                         .IsRequired()
                         .HasMaxLength(300)
                         .HasColumnType("character varying(300)");
@@ -338,11 +338,13 @@ namespace RightWheel.Infrastructure.Migrations
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.HasOne("RightWheel.Domain.Models.Part", null)
+                    b.HasOne("RightWheel.Domain.Models.Part", "Part")
                         .WithMany()
                         .HasForeignKey("PartId")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
+
+                    b.Navigation("Part");
                 });
 
             modelBuilder.Entity("RightWheel.Domain.Models.PartImage", b =>

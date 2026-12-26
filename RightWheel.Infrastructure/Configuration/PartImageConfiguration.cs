@@ -12,7 +12,7 @@ namespace RightWheel.Infrastructure.Configuration
 
             builder.HasKey(pi => pi.Id);
 
-            builder.Property(pi => pi.ImageUrl)
+            builder.Property(pi => pi.ObjectKey)
                 .IsRequired()
                 .HasMaxLength(300);
         }
