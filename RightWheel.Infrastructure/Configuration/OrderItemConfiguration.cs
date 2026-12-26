@@ -14,7 +14,7 @@ namespace RightWheel.Infrastructure.Configuration
 
             builder.Property(oi => oi.PartQuantity);
 
-            builder.HasOne<Part>()
+            builder.HasOne(oi => oi.Part)
                 .WithMany()
                 .HasForeignKey(oi => oi.PartId)
                 .OnDelete(DeleteBehavior.Restrict);
