@@ -1,4 +1,5 @@
 using Microsoft.EntityFrameworkCore;
+using RightWheel.API;
 using RightWheel.API.BackgroundJobs;
 using RightWheel.Application.Repositories;
 using RightWheel.Application.Services;
@@ -22,7 +23,14 @@ builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(
 ));
 builder.Services.AddScoped<IOrderRepository, OrderRepository>();
 builder.Services.AddScoped<IOrderService, OrderService>();
-builder.Services.AddHostedService<OrderExpirationService>(); builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddScoped<IPartRepository, PartRepository>();
+builder.Services.AddScoped<IPartService, PartService>();
+builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
+builder.Services.AddScoped<ICategoryService, CategoryService>();
+builder.Services.AddScoped<ICarRepository, CarRepository>();
+builder.Services.AddScoped<ICarService, CarService>();
+builder.Services.AddHostedService<OrderExpirationService>();
+builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 builder.Services.AddCors(options =>
 {
@@ -36,6 +44,7 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
+app.UseMiddleware<ExceptionHandlingMiddleware>();
 app.UseSwagger();
 app.UseSwaggerUI();
 app.UseCors("Frontend");
