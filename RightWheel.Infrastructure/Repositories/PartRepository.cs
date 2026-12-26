@@ -62,7 +62,7 @@ namespace RightWheel.Infrastructure.Repositories
                     Description = p.Description,
                     Position = p.Position,
                     Images = p.Images
-                        .Select(i => i.ImageUrl)
+                        .Select(i => i.ObjectKey)
                         .ToList(),
                     Categories = p.Categories
                         .Select(c => new CategoryDTO
@@ -86,7 +86,7 @@ namespace RightWheel.Infrastructure.Repositories
             return (items, total);
         }
 
-        public async Task<PartDTO?> GetPartAsync(long id)
+        public async Task<PartDTO?> GetPartAsync(long id, CancellationToken ct)
         {
             var part = await _db.Parts
                 .AsNoTracking()
@@ -100,7 +100,7 @@ namespace RightWheel.Infrastructure.Repositories
                     Description = p.Description,
                     Position = p.Position,
                     Images = p.Images
-                        .Select(i => i.ImageUrl)
+                        .Select(i => i.ObjectKey)
                         .ToList(),
                     Categories = p.Categories
                         .Select(c => new CategoryDTO
@@ -120,7 +120,7 @@ namespace RightWheel.Infrastructure.Repositories
                         })
                         .ToList()
                 })
-                .FirstOrDefaultAsync();
+                .FirstOrDefaultAsync(ct);
             return part;
         }
 
