@@ -34,7 +34,7 @@ namespace RightWheel.Infrastructure.Migrations
 
                     b.HasIndex("PartsId");
 
-                    b.ToTable("CarPart");
+                    b.ToTable("CarPart", (string)null);
                 });
 
             modelBuilder.Entity("CategoryPart", b =>
@@ -49,7 +49,7 @@ namespace RightWheel.Infrastructure.Migrations
 
                     b.HasIndex("PartId");
 
-                    b.ToTable("CategoryPart");
+                    b.ToTable("CategoryPart", (string)null);
                 });
 
             modelBuilder.Entity("RightWheel.Domain.Models.Car", b =>
