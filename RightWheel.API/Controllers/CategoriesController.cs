@@ -1,6 +1,5 @@
 ﻿using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
-using RightWheel.Infrastructure;
+using RightWheel.Application.Services;
 
 namespace RightWheel.API.Controllers
 {
@@ -8,17 +7,14 @@ namespace RightWheel.API.Controllers
     [Route("api/categories")]
     public class CategoriesController : ControllerBase
     {
-        public readonly AppDbContext _db;
+        public readonly ICategoryService _categoryService;
 
-        public CategoriesController(AppDbContext db) => _db = db;
+        public CategoriesController(ICategoryService categoryService) => _categoryService = categoryService;
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
-            var categories = await _db.Categories
-                .AsNoTracking()
-                .Select(c => new { c.Id, c.Name, c.ParentCategoryId })
-                .ToListAsync();
+            var categories = await _categoryService.GetAllCategoriesAsync();
             return Ok(categories);
         }
     }
