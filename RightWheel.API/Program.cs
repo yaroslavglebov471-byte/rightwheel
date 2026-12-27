@@ -6,6 +6,9 @@ using RightWheel.Application.Services;
 using RightWheel.Infrastructure;
 using RightWheel.Infrastructure.Repositories;
 using System.Text.Json.Serialization;
+using Amazon.S3;
+using RightWheel.Application.Common.Storage;
+using RightWheel.Infrastructure.Storage;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,7 +20,14 @@ builder.Services
             new JsonStringEnumConverter()
         );
     });
-
+builder.Services.AddSingleton<IAmazonS3>(_ =>
+{
+    var s3 = builder.Configuration.GetSection("S3");
+    return new AmazonS3Client(
+        s3["AccessKey"],
+        s3["SecretKey"],
+        new AmazonS3Config { ServiceURL = s3["Endpoint"] });
+});
 builder.Services.AddDbContext<AppDbContext>(options => options.UseNpgsql(
     builder.Configuration.GetConnectionString("DefaultConnection")
 ));
@@ -29,6 +39,9 @@ builder.Services.AddScoped<ICategoryRepository, CategoryRepository>();
 builder.Services.AddScoped<ICategoryService, CategoryService>();
 builder.Services.AddScoped<ICarRepository, CarRepository>();
 builder.Services.AddScoped<ICarService, CarService>();
+builder.Services.AddScoped<IImageRepository, ImageRepository>();
+builder.Services.AddScoped<IImageService, ImageService>();
+builder.Services.AddScoped<IFileStorage, S3FileStorage>();
 builder.Services.AddHostedService<OrderExpirationService>();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
