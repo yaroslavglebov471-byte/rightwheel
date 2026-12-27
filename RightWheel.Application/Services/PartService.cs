@@ -1,4 +1,5 @@
-﻿using RightWheel.Application.DTO.Request;
+﻿using RightWheel.Application.Common.Storage;
+using RightWheel.Application.DTO.Request;
 using RightWheel.Application.DTO.Response;
 using RightWheel.Application.Repositories;
 using RightWheel.Application.Сommon.Exceptions;
@@ -10,15 +11,19 @@ namespace RightWheel.Application.Services
     {
         private readonly IPartRepository _partRepository;
         private readonly IOrderRepository _orderRepository;
+        private readonly IFileStorage _fileStorage;
 
-        public PartService(IPartRepository partRepository, IOrderRepository orderRepository)
+        public PartService(IPartRepository partRepository, IOrderRepository orderRepository, IFileStorage fileStorage)
         {
             _partRepository = partRepository;
             _orderRepository = orderRepository;
+            _fileStorage = fileStorage;
         }
         public async Task<(List<PartDTO> Items, int Total)> GetAllPartsAsync(PartsQuery partsQuery)
         {
-            var (items, total) = await _partRepository.GetAllAvailableAsync(partsQuery); 
+            var (items, total) = await _partRepository.GetAllAvailableAsync(partsQuery);
+            foreach (var image in items.SelectMany(p => p.Images))
+                image.Url = _fileStorage.GetUrl(image.ObjectKey);
             return (items, total);
         }
 
@@ -26,6 +31,8 @@ namespace RightWheel.Application.Services
         {
             var part = await _partRepository.GetPartAsync(id, ct);
             if (part is null) throw NotFoundException.Part(id);
+            foreach (var image in part.Images)
+                image.Url = _fileStorage.GetUrl(image.ObjectKey);
             return part;
         }
 
@@ -41,7 +48,6 @@ namespace RightWheel.Application.Services
             if (cars.Count != carsIds.Count) throw ValidationException.NonexistentCarsIds();
 
             part.Price = request.Price;
-            part.Images = !request.Images.Any() == true ? part.Images : request.Images;
             part.Name = request.Name;
             part.Description = request.Description;
             part.Position = request.Position ?? part.Position;
@@ -67,7 +73,6 @@ namespace RightWheel.Application.Services
                 Position = request.Position,
                 Cars = cars,
                 Categories = categories,
-                Images = request.Images
             };
 
             _partRepository.Add(part);

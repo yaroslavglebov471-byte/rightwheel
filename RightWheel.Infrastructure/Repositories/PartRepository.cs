@@ -62,7 +62,7 @@ namespace RightWheel.Infrastructure.Repositories
                     Description = p.Description,
                     Position = p.Position,
                     Images = p.Images
-                        .Select(i => i.ObjectKey)
+                        .Select(i => new ImageDTO {Id = i.Id, ObjectKey = i.ObjectKey})
                         .ToList(),
                     Categories = p.Categories
                         .Select(c => new CategoryDTO
@@ -100,7 +100,7 @@ namespace RightWheel.Infrastructure.Repositories
                     Description = p.Description,
                     Position = p.Position,
                     Images = p.Images
-                        .Select(i => i.ObjectKey)
+                        .Select(i => new ImageDTO { Id = i.Id, ObjectKey = i.ObjectKey })
                         .ToList(),
                     Categories = p.Categories
                         .Select(c => new CategoryDTO
@@ -131,7 +131,6 @@ namespace RightWheel.Infrastructure.Repositories
             var part = await _db.Parts
                 .Include(p => p.Cars)
                 .Include(p => p.Categories)
-                .Include(p => p.Images)
                 .FirstOrDefaultAsync(p => p.Id == id);
             return part;
         }
