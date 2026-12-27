@@ -18,7 +18,7 @@ namespace RightWheel.Application.DTO.Response
 
         public string? Description { get; set; }
 
-        public List<string> Images { get; set; }
+        public List<ImageDTO> Images { get; set; }
 
         public Position? Position { get; set; }
     }
