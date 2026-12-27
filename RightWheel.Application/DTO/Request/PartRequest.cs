@@ -17,8 +17,6 @@ namespace RightWheel.Application.DTO.Request
 
         public string? Description { get; set; }
 
-        public List<PartImage> Images { get; set; } = new List<PartImage>();
-
         public Position? Position { get; set; }
     }
 }
